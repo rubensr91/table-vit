@@ -6,9 +6,8 @@ Este proyecto es una biblioteca de componentes de UI reutilizables y de alto ren
 
 El proyecto utiliza un stack moderno y eficiente:
 
-- **Angular 21+**: Uso extensivo de **Standalone Components** y **Signals** para una reactividad fina.
+- **Angular 21+**: Uso de **Standalone Components** y **Signals** para una reactividad granular y eficiente, evitando la complejidad de los flujos asíncronos tradicionales.
 - **Angular Material & CDK**: Base para componentes accesibles y consistentes.
-- **RxJS**: Gestión de flujos de datos asíncronos.
 - **Vitest**: Suite de pruebas unitarias rápida y moderna.
 - **TypeScript**: Tipado estricto para mayor seguridad en el desarrollo.
 - **Prettier**: Formateo de código consistente.
