@@ -1,0 +1,28 @@
+@if (hasLabel()) {
+  <button
+    mat-stroked-button
+    [type]="buttonType()"
+    class="shared-table__action-btn shared-table__action-btn--with-label"
+    [ngClass]="className()"
+    [disabled]="disabled()"
+    [attr.aria-disabled]="disabled()"
+    [attr.aria-label]="ariaLabel()"
+    (click)="activated.emit()"
+  >
+    <mat-icon>{{ icon() }}</mat-icon>
+    <span>{{ label() }}</span>
+  </button>
+} @else {
+  <button
+    mat-icon-button
+    [type]="buttonType()"
+    class="shared-table__action-btn"
+    [ngClass]="className()"
+    [disabled]="disabled()"
+    [attr.aria-disabled]="disabled()"
+    [attr.aria-label]="ariaLabel()"
+    (click)="activated.emit()"
+  >
+    <mat-icon>{{ icon() }}</mat-icon>
+  </button>
+}

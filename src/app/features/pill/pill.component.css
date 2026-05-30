@@ -1,0 +1,55 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.pill {
+  --pill-bg: #eef2f7;
+  --pill-color: #4b5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 1.625rem;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 9999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  white-space: nowrap;
+  background: var(--pill-bg);
+  color: var(--pill-color);
+}
+
+.pill--warning {
+  --pill-bg: #fff4e5;
+  --pill-color: #c2410c;
+}
+
+.pill--critical {
+  --pill-bg: #fee2e2;
+  --pill-color: #dc2626;
+}
+
+.pill--info {
+  --pill-bg: #eff6ff;
+  --pill-color: #2563eb;
+}
+
+.pill--success {
+  --pill-bg: #ecfdf5;
+  --pill-color: #047857;
+}
+
+.pill--brand {
+  --pill-bg: #1a2f82;
+  --pill-color: #ffffff;
+  min-width: 2.25rem;
+  font-size: 0.8125rem;
+}
+
+.pill--neutral {
+  --pill-bg: #eef2f7;
+  --pill-color: #4b5563;
+}

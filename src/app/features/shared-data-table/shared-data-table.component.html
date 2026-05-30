@@ -1,0 +1,296 @@
+<div class="shared-table">
+  @if (bulkDeleteEnabled()) {
+    <div class="shared-table__toolbar">
+      <button
+        mat-stroked-button
+        type="button"
+        class="shared-table__delete-btn"
+        [disabled]="!hasSelectedRows()"
+        (click)="deleteSelected()"
+      >
+        <mat-icon>delete</mat-icon>
+        <span>Eliminar seleccionadas</span>
+      </button>
+    </div>
+  }
+
+  <div
+    #tableWrapper
+    class="shared-table__wrapper"
+    tabindex="0"
+    [attr.aria-label]="resolvedConfig().ariaLabel"
+    (focus)="handleTableFocus()"
+    (keydown)="handleTableKeydown($event)"
+  >
+    <table class="shared-table__table">
+      <colgroup>
+        @if (selectable()) {
+          <col class="shared-table__col shared-table__col--select" [style.width]="selectColumnWidth()" />
+        }
+
+        @for (column of normalizedColumns(); track column.key) {
+          <col class="shared-table__col" [style.width]="getColumnWidth(column)" />
+        }
+
+        @if (hasActions()) {
+          <col class="shared-table__col shared-table__col--actions" [style.width]="actionsColumnWidth()" />
+        }
+      </colgroup>
+
+      <thead>
+        <tr>
+          @if (selectable()) {
+            <th>
+              <mat-checkbox [checked]="allSelected()" (change)="toggleAll($event)" aria-label="Seleccionar todos"></mat-checkbox>
+            </th>
+          }
+
+          @for (column of normalizedColumns(); track column.key) {
+            <th [attr.aria-sort]="getAriaSort(column)">
+              @if (isColumnSortable(column)) {
+                <button type="button" class="shared-table__sort-btn" (click)="toggleSort(column)">
+                  <span>{{ column.header }}</span>
+                  <span class="sort-icon" [class.sort-icon--active]="getSortDirection(column)">{{ getSortIndicator(column) }}</span>
+                </button>
+              } @else {
+                <span>{{ column.header }}</span>
+              }
+            </th>
+          }
+
+          @if (hasActions()) {
+            <th></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (showLoadingSkeletonRows()) {
+          @for (skeletonRow of loadingSkeletonRows(); track skeletonRow) {
+            <tr class="shared-table__row shared-table__row--skeleton" aria-hidden="true">
+              @if (selectable()) {
+                <td class="shared-table__cell--select shared-table__skeleton-cell">
+                  <mat-checkbox class="shared-table__skeleton-ghost shared-table__skeleton-ghost--control" disabled aria-hidden="true"></mat-checkbox>
+                  <span class="shared-table__skeleton shared-table__skeleton--checkbox"></span>
+                </td>
+              }
+
+              @for (column of normalizedColumns(); track column.key) {
+                <td class="shared-table__skeleton-cell">
+                  @switch (column.cellType ?? 'text') {
+                    @case ('pill') {
+                      <pill
+                        class="shared-table__skeleton-ghost shared-table__skeleton-ghost--pill"
+                        [label]="column.header"
+                        tone="neutral"
+                      />
+                    }
+                    @case ('pill-list') {
+                      <span class="shared-table__skeleton-ghost shared-table__skeleton-ghost--pill-list">
+                        <pill [label]="column.header" tone="neutral" />
+                      </span>
+                    }
+                    @default {
+                      <span class="shared-table__skeleton-ghost shared-table__skeleton-ghost--text">&nbsp;</span>
+                    }
+                  }
+                  <span
+                    class="shared-table__skeleton"
+                    [class.shared-table__skeleton--text]="(column.cellType ?? 'text') === 'text' || column.cellType === 'number' || column.cellType === 'date'"
+                    [class.shared-table__skeleton--pill]="column.cellType === 'pill'"
+                    [class.shared-table__skeleton--pill-list]="column.cellType === 'pill-list'"
+                  ></span>
+                </td>
+              }
+
+              @if (hasActions()) {
+                <td class="shared-table__cell--actions shared-table__skeleton-cell">
+                  <div class="shared-table__actions shared-table__skeleton-ghost shared-table__skeleton-ghost--actions">
+                    @for (action of actions(); track action.key) {
+                      <shared-table-action-button
+                        [icon]="action.icon"
+                        [label]="action.label ?? null"
+                        [className]="action.className ?? null"
+                        [disabled]="true"
+                        [ariaLabel]="action.key"
+                      />
+                    }
+                  </div>
+                  <span class="shared-table__skeleton shared-table__skeleton--actions"></span>
+                </td>
+              }
+            </tr>
+          }
+        } @else if (loading() && rows().length === 0) {
+          <tr class="shared-table__row shared-table__row--skeleton shared-table__row--probe" aria-hidden="true">
+            @if (selectable()) {
+              <td class="shared-table__cell--select shared-table__skeleton-cell">
+                <mat-checkbox class="shared-table__skeleton-ghost shared-table__skeleton-ghost--control" disabled aria-hidden="true"></mat-checkbox>
+                <span class="shared-table__skeleton shared-table__skeleton--checkbox"></span>
+              </td>
+            }
+
+            @for (column of normalizedColumns(); track column.key) {
+              <td class="shared-table__skeleton-cell">
+                @switch (column.cellType ?? 'text') {
+                  @case ('pill') {
+                    <pill
+                      class="shared-table__skeleton-ghost shared-table__skeleton-ghost--pill"
+                      [label]="column.header"
+                      tone="neutral"
+                    />
+                  }
+                  @case ('pill-list') {
+                    <span class="shared-table__skeleton-ghost shared-table__skeleton-ghost--pill-list">
+                      <pill [label]="column.header" tone="neutral" />
+                    </span>
+                  }
+                  @default {
+                    <span class="shared-table__skeleton-ghost shared-table__skeleton-ghost--text">&nbsp;</span>
+                  }
+                }
+                <span
+                  class="shared-table__skeleton"
+                  [class.shared-table__skeleton--text]="(column.cellType ?? 'text') === 'text' || column.cellType === 'number' || column.cellType === 'date'"
+                  [class.shared-table__skeleton--pill]="column.cellType === 'pill'"
+                  [class.shared-table__skeleton--pill-list]="column.cellType === 'pill-list'"
+                ></span>
+              </td>
+            }
+
+            @if (hasActions()) {
+              <td class="shared-table__cell--actions shared-table__skeleton-cell">
+                <div class="shared-table__actions shared-table__skeleton-ghost shared-table__skeleton-ghost--actions">
+                  @for (action of actions(); track action.key) {
+                    <shared-table-action-button
+                      [icon]="action.icon"
+                      [label]="action.label ?? null"
+                      [className]="action.className ?? null"
+                      [disabled]="true"
+                      [ariaLabel]="action.key"
+                    />
+                  }
+                </div>
+                <span class="shared-table__skeleton shared-table__skeleton--actions"></span>
+              </td>
+            }
+          </tr>
+        } @else {
+          @if (!loading() && rows().length === 0) {
+            <tr>
+              <td class="shared-table__empty" [attr.colspan]="getColspan()">{{ resolvedConfig().emptyMessage }}</td>
+            </tr>
+          } @else {
+            @for (row of paginatedRows(); track row.id) {
+              <tr
+                [class]="'shared-table__row ' + getRowClass(row)"
+                [class.shared-table__row--selected]="row.selected"
+                [class.shared-table__row--focused]="isFocusedRow(row.id)"
+                [attr.aria-selected]="row.selected || isFocusedRow(row.id)"
+                (click)="setFocusedRow(row.id)"
+              >
+                @if (selectable()) {
+                  <td class="shared-table__cell--select" data-label="Seleccionar">
+                    <mat-checkbox [checked]="row.selected" (change)="toggleRow(row.id)" [attr.aria-label]="'Seleccionar fila ' + row.id"></mat-checkbox>
+                  </td>
+                }
+
+                @for (column of normalizedColumns(); track column.key) {
+                  <td [attr.data-label]="column.dataLabel ?? column.header">
+                    @switch (column.cellType ?? 'text') {
+                      @case ('pill') {
+                        <pill [label]="getCellPillLabel(row, column)" [tone]="getCellPillTone(row, column)" />
+                      }
+                      @case ('pill-list') {
+                        <span class="shared-table__pills">
+                          @for (pill of getCellPills(row, column); track pill.label + '-' + pill.tone) {
+                            <pill [label]="pill.label" [tone]="pill.tone" />
+                          }
+                        </span>
+                      }
+                      @default {
+                        <span>{{ getCellTextValue(row, column) }}</span>
+                      }
+                    }
+                  </td>
+                }
+
+                @if (hasActions()) {
+                  <td class="shared-table__cell--actions" data-label="Acciones">
+                    <div class="shared-table__actions">
+                      @for (action of actions(); track action.key) {
+                        <shared-table-action-button
+                          [icon]="action.icon"
+                          [label]="action.label ?? null"
+                          [className]="action.className ?? null"
+                          [disabled]="isActionDisabled(action, row)"
+                          [ariaLabel]="action.ariaLabel(row)"
+                          (activated)="emitAction(action, row)"
+                        />
+                      }
+                    </div>
+                  </td>
+                }
+              </tr>
+            }
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (paginationEnabled() && totalItems() > 0) {
+    <div class="shared-table__pagination">
+      <div class="shared-table__pagination-left">
+        <span class="shared-table__pagination-summary">
+          Mostrando {{ paginationStart() }} a {{ paginationEnd() }} de {{ totalItems() }}
+        </span>
+      </div>
+      @if (effectivePageSize() !== 0) {
+        <nav class="shared-table__pagination-buttons" [attr.aria-label]="resolvedConfig().paginationAriaLabel">
+          @if (showFirstLastButtons()) {
+            <button
+              type="button"
+              class="shared-table__page-btn"
+              [disabled]="pageIndex() === 0"
+              (click)="goToPage(0)"
+              aria-label="Primera página"
+            >&#171;</button>
+          }
+          <button
+            type="button"
+            class="shared-table__page-btn"
+            [disabled]="pageIndex() === 0"
+            (click)="goToPage(pageIndex() - 1)"
+            aria-label="Página anterior"
+          >&#8249;</button>
+          @for (page of visiblePageNumbers(); track page) {
+            <button
+              type="button"
+              class="shared-table__page-btn"
+              [class.shared-table__page-btn--active]="pageIndex() === page"
+              [attr.aria-current]="pageIndex() === page ? 'page' : null"
+              (click)="goToPage(page)"
+            >{{ page + 1 }}</button>
+          }
+          <button
+            type="button"
+            class="shared-table__page-btn"
+            [disabled]="pageIndex() === totalPages() - 1"
+            (click)="goToPage(pageIndex() + 1)"
+            aria-label="Página siguiente"
+          >&#8250;</button>
+          @if (showFirstLastButtons()) {
+            <button
+              type="button"
+              class="shared-table__page-btn"
+              [disabled]="pageIndex() === totalPages() - 1"
+              (click)="goToPage(totalPages() - 1)"
+              aria-label="Última página"
+            >&#187;</button>
+          }
+        </nav>
+      }
+    </div>
+  }
+
+</div>
