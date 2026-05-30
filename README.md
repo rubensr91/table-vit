@@ -1,59 +1,67 @@
-# SharedUiComponents
+# Shared UI Components - Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Este proyecto es una biblioteca de componentes de UI reutilizables y de alto rendimiento para aplicaciones Angular modernas. Está diseñado bajo los principios de modularidad, accesibilidad y reactividad avanzada utilizando las últimas características de Angular.
 
-## Development server
+## 🚀 Tecnologías
 
-To start a local development server, run:
+El proyecto utiliza un stack moderno y eficiente:
 
-```bash
-ng serve
+- **Angular 21+**: Uso extensivo de **Standalone Components** y **Signals** para una reactividad fina.
+- **Angular Material & CDK**: Base para componentes accesibles y consistentes.
+- **RxJS**: Gestión de flujos de datos asíncronos.
+- **Vitest**: Suite de pruebas unitarias rápida y moderna.
+- **TypeScript**: Tipado estricto para mayor seguridad en el desarrollo.
+- **Prettier**: Formateo de código consistente.
+
+## 🏗️ Arquitectura
+
+El proyecto sigue una arquitectura organizada por capas y características (**Feature-driven Architecture**):
+
+- **`src/app/core`**: Contiene la lógica transversal, modelos globales, servicios de estado y utilidades compartidas.
+- **`src/app/features`**: Alberga los componentes de UI complejos. Cada característica es independiente y exporta sus propios componentes standalone.
+- **`src/app/utils`**: Funciones auxiliares puras y herramientas de cálculo.
+
+### Patrones Clave
+- **Signals**: Se utilizan para la gestión del estado local y la comunicación entre componentes (inputs/outputs de tipo Signal).
+- **OnPush Change Detection**: Optimización de rendimiento asegurando que los componentes solo se rendericen cuando sea estrictamente necesario.
+- **Service-based State**: Los servicios en `core` gestionan estados globales o persistentes (como el tamaño de página preferido por el usuario).
+
+## 📦 Componentes Principales
+
+### Shared Data Table (`shared-data-table`)
+Un componente de tabla altamente configurable que soporta:
+- **Selección múltiple**: Con acciones en lote.
+- **Ordenación (Sorting)**: Tanto en cliente como en servidor.
+- **Paginación Adaptativa**: Capacidad de ajustar el tamaño de página automáticamente según el espacio disponible.
+- **Estados de Carga**: Integración con skeletons y loaders.
+- **Personalización**: Columnas dinámicas, celdas tipo "Pill", botones de acción, etc.
+
+### Pill Component (`pill`)
+Componente visual para mostrar etiquetas, estados o categorías con estilos consistentes.
+
+## 🛠️ Comandos Disponibles
+
+| Comando | Descripción |
+|---------|-------------|
+| `npm start` | Inicia el servidor de desarrollo en `http://localhost:4200/`. |
+| `npm run build` | Compila el proyecto para producción en la carpeta `dist/`. |
+| `npm test` | Ejecuta las pruebas unitarias con Vitest. |
+| `npm run lint` | (Si está configurado) Ejecuta el análisis estático de código. |
+
+## 📖 Estructura de Carpetas
+
+```text
+src/
+├── app/
+│   ├── core/           # Modelos, servicios y utilidades globales
+│   │   ├── models/     # Interfaces y tipos de datos
+│   │   └── services/   # Servicios de estado e infraestructura
+│   ├── features/       # Componentes de UI (Table, Pill, etc.)
+│   └── app.ts          # Componente raíz y configuración
+├── assets/             # Recursos estáticos
+└── styles.css          # Estilos globales
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Desarrollado con ❤️ para maximizar la productividad y consistencia en interfaces Angular.
